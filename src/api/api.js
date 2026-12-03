@@ -3,7 +3,7 @@ import { useUserStore } from '../store/useUserStore.js'
 
 // создали аксиос с настройками, базовый юрл пишет сам вроде как
 const apiInstance = axios.create({
-    baseURL: 'https://api.kitek-pg.ru/api/marketplace/',
+    baseURL: 'https://api2.divefoojewi.kitek-pg.ru/api/',
     headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
