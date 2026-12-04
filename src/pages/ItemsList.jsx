@@ -1,6 +1,25 @@
 import ItemCard from '../components/ItemCard'
+import { useEffect, useState } from 'react'
+import { useItemStore } from '../store/useItemStore.js'
 
 const ItemsList = () => {
+    const { items, getItems } = useItemStore()
+    const [stats, setStats] = useState(null)
+
+    useEffect(() => {
+        getItems()
+
+        const loadStats = async () => {
+            try {
+                const data = await api.getStats()
+                setStats(data)
+            } catch (error) {
+                console.error(error)
+            }
+        }
+
+        loadStats()
+    }, [getItems])
     return (
         <div className="container">
             <div className="page-header">
@@ -8,25 +27,38 @@ const ItemsList = () => {
             </div>
             <div className="stats">
                 <div className="stat-item">
-                    <span className="stat-value">0</span>
+                    <span className="stat-value">
+                        {stats?.totalItems ?? 0}
+                    </span>
                     <span className="stat-label">Товаров</span>
                 </div>
+
                 <div className="stat-item">
-                    <span className="stat-value">0</span>
+                    <span className="stat-value">
+                        {stats?.totalBids ?? 0}
+                    </span>
                     <span className="stat-label">Ставок</span>
                 </div>
+
                 <div className="stat-item">
-                    <span className="stat-value">0</span>
+                    <span className="stat-value">
+                        {stats?.activeItems ?? 0}
+                    </span>
                     <span className="stat-label">Активных</span>
                 </div>
+
                 <div className="stat-item">
-                    <span className="stat-value">0₽</span>
+                    <span className="stat-value">
+                        {stats?.averageItemPrice ?? 0} ₽
+                    </span>
                     <span className="stat-label">Средняя цена</span>
                 </div>
             </div>
 
             <div className="items-grid">
-                    <ItemCard/>
+                {items.map((item) => (
+                    <ItemCard key={item.id} {...item} />
+                ))}
             </div>
         </div>
     )
